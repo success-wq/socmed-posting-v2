@@ -1,6 +1,6 @@
 // Configuration
 const CONFIG = {
-    WEBAPP_URL: 'https://script.google.com/macros/s/AKfycbwsPqtiXoC6vNF6BNYQPGqhbazL_tvn5KD07GIOuyZtzhmqPAeL1JTk7IztpPyh5b6h/exec',
+    WEBAPP_URL: 'https://script.google.com/macros/s/AKfycbwVzTVcsF2j8kzPCcMRF6zQXzO3NK1k4-rkWFKz-Y-P1ic2MCWP53004BNfiNqcJVmj/exec',
     N8N_TEXT_WEBHOOK: 'https://alpha.bsmlogin.com/webhook/socmedposting-text',
     N8N_IMAGE_WEBHOOK: 'https://alpha.bsmlogin.com/webhook/socmedposting-media',
     N8N_PUBLISH_WEBHOOK: 'https://alpha.bsmlogin.com/webhook/platform-publish',
