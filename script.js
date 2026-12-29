@@ -26,10 +26,28 @@ const clearAllBtn = document.getElementById('clearAllBtn');
 const loadingOverlay = document.getElementById('loadingOverlay');
 
 // Load Spreadsheet Data
+// The password is checked by the Apps Script, not by this page. It is kept for this tab only.
+async function fetchSheet() {
+    for (let attempt = 0; attempt < 3; attempt++) {
+        const password = sessionStorage.getItem('appPassword') || prompt('Password');
+        if (!password) break;
+        const response = await fetch(CONFIG.WEBAPP_URL + '?key=' + encodeURIComponent(password));
+        const body = await response.clone().json();
+        if (body && body.error === 'Unauthorized') {
+            sessionStorage.removeItem('appPassword');
+            alert('Wrong password');
+            continue;
+        }
+        sessionStorage.setItem('appPassword', password);
+        return response;
+    }
+    throw new Error('Password required');
+}
+
 async function loadSpreadsheetData() {
     try {
         console.log('🔄 Fetching spreadsheet data from:', CONFIG.WEBAPP_URL);
-        const response = await fetch(CONFIG.WEBAPP_URL);
+        const response = await fetchSheet();
         const data = await response.json();
         
         console.log('📥 Raw response:', data);
